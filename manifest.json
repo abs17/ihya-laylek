@@ -1,6 +1,6 @@
 {
   "name": "10 Last Nights of Ramadan",
-  "short_name": "Laylatul Ibadah",
+  "short_name": "Ihya-Laylek",
   "description": "Night worship planner for the last 10 nights of Ramadan — Adhkār & Duaʿ Husn al muslim",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,6 +11,12 @@
   "lang": "en",
   "categories": ["lifestyle", "utilities"],
   "icons": [
+    {
+      "src": "./icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icons/icon-192.png",
       "sizes": "192x192",
@@ -23,7 +29,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "screenshots": [],
-  "shortcuts": []
+  ]
 }
