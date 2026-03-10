@@ -1,0 +1,29 @@
+{
+  "name": "10 Last Nights of Ramadan",
+  "short_name": "Laylatul Ibadah",
+  "description": "Night worship planner for the last 10 nights of Ramadan — Adhkār & Duaʿ Husn al muslim",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#06090f",
+  "background_color": "#06090f",
+  "lang": "en",
+  "categories": ["lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "shortcuts": []
+}

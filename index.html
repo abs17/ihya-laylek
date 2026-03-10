@@ -7,8 +7,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Laylatul Ibadah"/>
-<link rel="manifest" id="pwaManifest"/>
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%2306090f'/><text y='.9em' font-size='80'>🌙</text></svg>"/>
+<link rel="manifest" href="./manifest.json"/>
+<link rel="apple-touch-icon" href="./icons/icon-192.png"/>
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png"/>
+<link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
 <title>10 Last Nights of Ramadan</title>
 <style>
@@ -710,7 +712,7 @@ input[type=range]{accent-color:var(--gold);}
     </div>
     <div class="waqf-author" id="waqfBy">— Mounir Abu Souleymane</div>
     <div style="margin-top:10px;">
-      <span class="waqf-sahih-badge" id="waqfSahih">✦ Adhkār & Duaʿ — Certified Ṣaḥīḥ — Sheikh Al-Albānī رحمه الله</span>
+      <span class="waqf-sahih-badge" id="waqfSahih">✦ Adhkār & Duaʿ Husn al muslim — API Aladhan</span>
     </div>
     <div class="waqf-note">
       <span class="no-commercial" id="waqfNoCommercial">⚠ Not permitted for commercial use.</span><br>
@@ -1007,7 +1009,7 @@ input[type=range]{accent-color:var(--gold);}
         <div class="adhkar-panel active" id="apMorning"></div>
         <div class="adhkar-panel" id="apEvening"></div>
         <div class="adhkar-panel" id="apNight"></div>
-        <div class="adhkar-src" data-i18n="adhkarSrc">Source: Ḥiṣnul Muslim — All adhkār &amp; duaʿ certified Ṣaḥīḥ by Sheikh Muḥammad Nāṣiruddīn Al-Albānī رحمه الله</div>
+        <div class="adhkar-src" data-i18n="adhkarSrc">Adhkār &amp; Duaʿ Husn al muslim — API Aladhan</div>
       </div>
     </div>
 
@@ -1069,7 +1071,7 @@ const LANGS = {
     duaEmpty:'No duas saved yet. Begin with Bismillah…',
     sectionAdhkar:'Adhkār & Authentic Duaʿ',
     morningAdhkar:'Morning Adhkār',eveningAdhkar:'Evening Adhkār',nightDua:'Night Duaʿ',
-    adhkarSrc:'Source: Ḥiṣnul Muslim — All adhkār &amp; duaʿ certified Ṣaḥīḥ by Sheikh Muḥammad Nāṣiruddīn Al-Albānī رحمه الله',
+    adhkarSrc:'Adhkār &amp; Duaʿ Husn al muslim — API Aladhan',
     waqfTitle:'Waqf — Dedicated to Allah',
     waqfLilah:'وَقْفٌ لِلَّهِ تَعَالَى',
     waqfPrayer:'O Allah, place this in the scale of good deeds of',
@@ -1077,7 +1079,7 @@ const LANGS = {
     waqfMother:'Al-Saʿdiyya bint Muḥammad — May Allah have mercy on her',
     waqfAll:'and all Muslim men and women, living and deceased',
     waqfBy:'— Mounir Abu Souleymane',
-    waqfSahih:'✦ All Adhkār & Duaʿ — Certified Ṣaḥīḥ — Sheikh Al-Albānī رحمه الله',
+    waqfSahih:'✦ Adhkār & Duaʿ Husn al muslim — API Aladhan',
     waqfNoCommercial:'⚠ Not permitted for commercial use.',
     waqfFree:'Free to use, share & benefit from — for the sake of Allah alone.',
     pwaInstall:'Install App',pwaInstallMsg:'Add to home screen for offline use',pwaClose:'✕',
@@ -1085,7 +1087,7 @@ const LANGS = {
     calTitle:'Ramadan 1446 H',
     calDow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
     calToday:'Today',calOddNight:'Odd Night',calLaylat:'Laylat Al-Qadr',
-    adhkarSrc:'Source: Ḥiṣnul Muslim — All adhkār & duaʿ certified Ṣaḥīḥ by Sheikh Muḥammad Nāṣiruddīn Al-Albānī رحمه الله',
+    adhkarSrc:'Adhkār & Duaʿ Husn al muslim — API Aladhan',
     reciteCount:'Recite',times:'times',tapped:'tapped',
     timelineMaghrib:'Maghrib · Night begins',timelineIsha:'Isha · Tarawih prayer',
     timelineSilat:'Ṣilat al-Raḥim · Call family',timelineSadaqah:'Sadaqah Jāriyah reflection',
@@ -1145,7 +1147,7 @@ const LANGS = {
     duaEmpty:'Aucun douaa enregistré. Commencez par Bismillah…',
     sectionAdhkar:'Adhkār & Douaas Authentiques',
     morningAdhkar:'Adhkār Matin',eveningAdhkar:'Adhkār Soir',nightDua:'Douaas Nuit',
-    adhkarSrc:'Source : Hisnul Muslim — Adhkār sahih',
+    adhkarSrc:'Adhkār & Duaʿ Husn al muslim — API Aladhan',
     waqfTitle:'Waqf — Dédié à Allah',
     waqfLilah:'وَقْفٌ لِلَّهِ تَعَالَى',
     waqfPrayer:'Ô Allah, place ceci dans la balance des bonnes actions de',
@@ -1153,7 +1155,7 @@ const LANGS = {
     waqfMother:'Al-Saʿdiyya bint Muḥammad — Qu’Allah lui fasse miséricorde',
     waqfAll:'et de tous les musulmans et musulmanes, vivants et défunts',
     waqfBy:'— Mounir Abu Souleymane',
-    waqfSahih:'✦ Tous les Adhkār & Douaa — Certifiés Ṣaḥīḥ — Sheikh Al-Albānī رحمه الله',
+    waqfSahih:'✦ Adhkār & Duaʿ Husn al muslim — API Aladhan',
     waqfNoCommercial:'⚠ Utilisation commerciale interdite.',
     waqfFree:'Libre d’utilisation et de partage — pour la face d’Allah uniquement.',
     pwaInstall:'Installer l’App',pwaInstallMsg:'Ajouter à l’écran d’accueil pour une utilisation hors ligne',pwaClose:'✕',
@@ -1161,7 +1163,7 @@ const LANGS = {
     calTitle:'Ramadan 1446 H',
     calDow:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
     calToday:'Aujourd\'hui',calOddNight:'Nuit Impaire',calLaylat:'Laylat Al-Qadr',
-    adhkarSrc:'Source : Ḥiṣnul Muslim — Adhkār certifiés Ṣaḥīḥ par Sheikh Al-Albānī رحمه الله',
+    adhkarSrc:'Adhkār & Duaʿ Husn al muslim — API Aladhan',
     reciteCount:'Réciter',times:'fois',tapped:'récité(s)',
     timelineMaghrib:'Maghrib · La nuit commence',timelineIsha:'Ichaa · Prière Tarawih',
     timelineSilat:'Ṣilat al-Raḥim · Appeler la famille',timelineSadaqah:'Réflexion Sadaqah Jāriyah',
@@ -1221,7 +1223,7 @@ const LANGS = {
     duaEmpty:'No hay duaas guardados. Comienza con Bismillah…',
     sectionAdhkar:'Adhkār & Duaas Auténticos',
     morningAdhkar:'Adhkār Mañana',eveningAdhkar:'Adhkār Tarde',nightDua:'Duaa Noche',
-    adhkarSrc:'Fuente: Hisnul Muslim — Adhkār auténticos',
+    adhkarSrc:'Adhkār & Duaʿ Husn al muslim — API Aladhan',
     waqfTitle:'Waqf — Dedicado a Allah',
     waqfLilah:'وَقْفٌ لِلَّهِ تَعَالَى',
     waqfPrayer:'O Allah, pon esto en la balanza de las buenas obras de',
@@ -1229,7 +1231,7 @@ const LANGS = {
     waqfMother:'Al-Saʿdiyya bint Muḥammad — Que Allah tenga misericordia de ella',
     waqfAll:'y de todos los musulmanes y musulmanas, vivos y fallecidos',
     waqfBy:'— Mounir Abu Souleymane',
-    waqfSahih:'✦ Todos los Adhkār & Duaʿ — Certificados Ṣaḥīḥ — Sheikh Al-Albānī رحمه الله',
+    waqfSahih:'✦ Adhkār & Duaʿ Husn al muslim — API Aladhan',
     waqfNoCommercial:'⚠ No permitido para uso comercial.',
     waqfFree:'Libre de usar y compartir — solo por la faz de Allah.',
     pwaInstall:'Instalar App',pwaInstallMsg:'Añadir a pantalla de inicio para uso sin conexión',pwaClose:'✕',
@@ -1237,7 +1239,7 @@ const LANGS = {
     calTitle:'Ramadán 1446 H',
     calDow:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
     calToday:'Hoy',calOddNight:'Noche Impar',calLaylat:'Laylat Al-Qadr',
-    adhkarSrc:'Fuente: Ḥiṣnul Muslim — Adhkār certificados Ṣaḥīḥ por Sheikh Al-Albānī رحمه الله',
+    adhkarSrc:'Adhkār & Duaʿ Husn al muslim — API Aladhan',
     reciteCount:'Recitar',times:'veces',tapped:'recitado(s)',
     timelineMaghrib:'Magrib · La noche comienza',timelineIsha:'Isha · Oración Tarawih',
     timelineSilat:'Ṣilat al-Raḥim · Llamar a la familia',timelineSadaqah:'Reflexión Sadaqah Jāriyah',
@@ -1297,7 +1299,7 @@ const LANGS = {
     duaEmpty:'لم يُحفظ أي دعاء بعد. ابدأ بالبسملة…',
     sectionAdhkar:'الأذكار والأدعية الصحيحة',
     morningAdhkar:'أذكار الصباح',eveningAdhkar:'أذكار المساء',nightDua:'دعاء الليل',
-    adhkarSrc:'المصدر: حصن المسلم — جميع الأذكار والأدعية صحيحة بتصحيح الشيخ محمد ناصر الدين الألباني رحمه الله',
+    adhkarSrc:'Adhkār & Duaʿ Husn al muslim — API Aladhan',
     waqfTitle:'وقف — مهدى لله تعالى',
     waqfLilah:'وَقْفٌ لِلَّهِ تَعَالَى',
     waqfPrayer:'اللَّهُمَّ اجْعَلْهُ فِي مِيزَانِ حَسَنَاتِ',
@@ -1305,7 +1307,7 @@ const LANGS = {
     waqfMother:'السَّعْدِيَّة بِنْت مُحَمَّد — رَحِمَهَا اللَّهُ',
     waqfAll:'وَجَمِيع المُسْلِمِينَ وَالمُسْلِمَاتِ الأَحْيَاءِ مِنْهُمْ وَالأَمْوَاتِ',
     waqfBy:'— منير أبو سليمان',
-    waqfSahih:'✦ جميع الأذكار والأدعية صحيحة — الشيخ الألباني رحمه الله',
+    waqfSahih:'✦ Adhkār & Duaʿ Husn al muslim — API Aladhan',
     waqfNoCommercial:'⚠ لا يُسمح بالاستخدام التجاري.',
     waqfFree:'حرّ الاستخدام والمشاركة — لوجه الله تعالى.',
     pwaInstall:'تثبيت التطبيق',pwaInstallMsg:'أضف إلى الشاشة الرئيسية للاستخدام دون إنترنت',pwaClose:'✕',
@@ -1313,7 +1315,7 @@ const LANGS = {
     calTitle:'رمضان ١٤٤٦ هـ',
     calDow:['أحد','اثن','ثلث','أرب','خمس','جمع','سبت'],
     calToday:'اليوم',calOddNight:'ليلة وترية',calLaylat:'ليلة القدر',
-    adhkarSrc:'المصدر: حصن المسلم — جميع الأذكار والأدعية صحيحة بتصحيح الشيخ محمد ناصر الدين الألباني رحمه الله',
+    adhkarSrc:'Adhkār & Duaʿ Husn al muslim — API Aladhan',
     reciteCount:'تُكرر',times:'مرة',tapped:'مرة مكررة',
     timelineMaghrib:'المغرب · بداية الليل',timelineIsha:'العشاء · صلاة التراويح',
     timelineSilat:'صلة الرحم · التواصل مع الأسرة',timelineSadaqah:'التأمل في الصدقة الجارية',
@@ -2204,69 +2206,47 @@ function calSelectDay(y,m,d) {
 let pwaInstallPrompt = null;
 
 function initPWA() {
-  // Generate manifest dynamically
-  const nameMap = {en:'10 Last Nights of Ramadan', fr:'10 Dernières Nuits de Ramadan', es:'10 Últimas Noches de Ramadán', ar:'العشر الأواخر من رمضان'};
-  const manifest = {
-    name: nameMap[lang] || '10 Last Nights of Ramadan',
-    short_name: 'Laylatul Ibadah',
-    description: 'Night worship planner for the last 10 nights of Ramadan',
-    start_url: './',
-    display: 'standalone',
-    background_color: '#06090f',
-    theme_color: '#06090f',
-    orientation: 'portrait',
-    icons: [
-      { src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='24' fill='%2306090f'/><text y='145' x='20' font-size='140'>🌙</text></svg>", sizes:'192x192', type:'image/svg+xml' },
-      { src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='60' fill='%2306090f'/><text y='400' x='40' font-size='380'>🌙</text></svg>", sizes:'512x512', type:'image/svg+xml' }
-    ]
-  };
-  const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
-  const url  = URL.createObjectURL(blob);
-  const link = document.getElementById('pwaManifest');
-  if (link) link.href = url;
-
-  // Register service worker
+  // ── Register real Service Worker (required for GitHub Pages / HTTPS) ──
   if ('serviceWorker' in navigator) {
-    const swCode = `
-const CACHE = 'ramadan-v2-cache-v1';
-const ASSETS = ['./', location.href];
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).catch(()=>{}));
-  self.skipWaiting();
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));
-  self.clients.claim();
-});
-self.addEventListener('fetch', e => {
-  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(resp=>{
-    const clone = resp.clone();
-    caches.open(CACHE).then(c=>c.put(e.request, clone));
-    return resp;
-  }).catch(()=>r)));
-});
-    `;
-    const swBlob = new Blob([swCode], {type:'application/javascript'});
-    const swUrl  = URL.createObjectURL(swBlob);
-    navigator.serviceWorker.register(swUrl).catch(()=>{});
+    navigator.serviceWorker.register('./service-worker.js', { scope: './' })
+      .then(reg => {
+        console.log('[PWA] Service Worker registered, scope:', reg.scope);
+        // Notify SW to skip waiting when a new version is available
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          newWorker && newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              newWorker.postMessage({ type: 'SKIP_WAITING' });
+            }
+          });
+        });
+      })
+      .catch(err => console.warn('[PWA] SW registration failed:', err));
   }
 
-  // Install prompt
+  // ── Install prompt (Chrome / Edge / Android) ──
   window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     pwaInstallPrompt = e;
-    document.getElementById('pwaBanner').classList.add('show');
+    const banner = document.getElementById('pwaBanner');
+    if (banner) banner.classList.add('show');
   });
+
   window.addEventListener('appinstalled', () => {
-    document.getElementById('pwaBanner').classList.remove('show');
+    const banner = document.getElementById('pwaBanner');
+    if (banner) banner.classList.remove('show');
     pwaInstallPrompt = null;
+    console.log('[PWA] App installed successfully');
   });
 }
 
 function triggerPwaInstall() {
   if (!pwaInstallPrompt) return;
   pwaInstallPrompt.prompt();
-  pwaInstallPrompt.userChoice.then(() => { pwaInstallPrompt=null; });
+  pwaInstallPrompt.userChoice.then(choice => {
+    console.log('[PWA] Install choice:', choice.outcome);
+    pwaInstallPrompt = null;
+  });
 }
 
 // ════════════════════════════════════════════════════════════════
