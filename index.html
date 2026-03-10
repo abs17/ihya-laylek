@@ -1268,37 +1268,73 @@ input[type=range]{accent-color:var(--gold);}
 
     <!-- Android -->
     <div class="tuto-panel" id="tutoAndroid">
-      <div class="tuto-steps">
-        <div class="tuto-step">
-          <div class="tuto-step-num">1</div>
-          <div class="tuto-step-body">
-            <div class="tuto-step-title">Open in Chrome</div>
-            <div class="tuto-step-desc">Open this page in <strong>Google Chrome</strong> on your Android device.</div>
+      <!-- Samsung Internet (default) -->
+      <div id="tutoSamsung">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);">
+          <span style="font-size:18px;">🌐</span>
+          <div>
+            <div style="font-size:11px;color:var(--text);margin-bottom:2px;">Samsung Internet</div>
+            <div style="font-size:9px;color:var(--text3);">Instructions for your browser</div>
+          </div>
+          <button onclick="switchAndroidBrowser('chrome')" style="margin-left:auto;padding:3px 9px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:var(--font-mono);font-size:9px;cursor:pointer;">Use Chrome instead →</button>
+        </div>
+        <div class="tuto-steps">
+          <div class="tuto-step">
+            <div class="tuto-step-num">1</div>
+            <div class="tuto-step-body">
+              <div class="tuto-step-title">Open the menu</div>
+              <div class="tuto-step-desc">At the bottom of Samsung Internet, tap the <span class="tuto-step-icon">☰ Menu</span> button (three lines, bottom right).</div>
+            </div>
+          </div>
+          <div class="tuto-step">
+            <div class="tuto-step-num">2</div>
+            <div class="tuto-step-body">
+              <div class="tuto-step-title">Add page to</div>
+              <div class="tuto-step-desc">In the menu, tap <span class="tuto-step-icon">＋ Add page to</span>, then select <span class="tuto-step-icon">🏠 Home screen</span>.</div>
+            </div>
+          </div>
+          <div class="tuto-step">
+            <div class="tuto-step-num">3</div>
+            <div class="tuto-step-body">
+              <div class="tuto-step-title">Confirm</div>
+              <div class="tuto-step-desc">Keep the name <strong>Ihya-Laylek</strong> and tap <span class="tuto-step-icon">Add</span>. The icon appears on your home screen.</div>
+            </div>
+          </div>
+          <div class="tuto-step">
+            <div class="tuto-step-num">4</div>
+            <div class="tuto-step-body">
+              <div class="tuto-step-title">Alternative — install banner</div>
+              <div class="tuto-step-desc">Samsung Internet may show a <span class="tuto-step-icon">⬇ Install</span> banner at the bottom of the page. Tap it for a faster install.</div>
+            </div>
           </div>
         </div>
-        <div class="tuto-step">
-          <div class="tuto-step-num">2</div>
-          <div class="tuto-step-body">
-            <div class="tuto-step-title">Banner or menu</div>
-            <div class="tuto-step-desc">Chrome may show an <span class="tuto-step-icon">＋ Install App</span> banner at the bottom — tap it.<br/>If not, tap the <span class="tuto-step-icon">⋮ menu</span> (top right).</div>
-          </div>
-        </div>
-        <div class="tuto-step">
-          <div class="tuto-step-num">3</div>
-          <div class="tuto-step-body">
-            <div class="tuto-step-title">Add to Home Screen</div>
-            <div class="tuto-step-desc">In the menu select <span class="tuto-step-icon">＋ Add to Home screen</span>, then tap <span class="tuto-step-icon">Install</span>.</div>
-          </div>
-        </div>
-        <div class="tuto-step">
-          <div class="tuto-step-num">4</div>
-          <div class="tuto-step-body">
-            <div class="tuto-step-title">Done!</div>
-            <div class="tuto-step-desc">The app is now installed. Find the <strong>Ihya-Laylek</strong> icon on your home screen or app drawer.</div>
-          </div>
-        </div>
+        <div class="tuto-tip">✦ Samsung Internet fully supports PWA — the app opens <strong>fullscreen</strong> with the Ihya-Laylek icon, no browser bar.</div>
       </div>
-      <div class="tuto-tip">✦ On Android the app works fully <strong>offline</strong> — prayer times and duas are cached locally.</div>
+      <!-- Chrome fallback (hidden by default) -->
+      <div id="tutoChromeFallback" style="display:none;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;background:var(--bg3);border-radius:8px;border:1px solid var(--border);">
+          <span style="font-size:18px;">🌐</span>
+          <div style="font-size:11px;color:var(--text);">Google Chrome</div>
+          <button onclick="switchAndroidBrowser('samsung')" style="margin-left:auto;padding:3px 9px;border-radius:5px;border:1px solid var(--border);background:transparent;color:var(--text3);font-family:var(--font-mono);font-size:9px;cursor:pointer;">← Back to Samsung</button>
+        </div>
+        <div class="tuto-steps">
+          <div class="tuto-step">
+            <div class="tuto-step-num">1</div>
+            <div class="tuto-step-body">
+              <div class="tuto-step-title">Open the menu</div>
+              <div class="tuto-step-desc">Tap the <span class="tuto-step-icon">⋮</span> menu at the top right of Chrome.</div>
+            </div>
+          </div>
+          <div class="tuto-step">
+            <div class="tuto-step-num">2</div>
+            <div class="tuto-step-body">
+              <div class="tuto-step-title">Add to Home screen</div>
+              <div class="tuto-step-desc">Tap <span class="tuto-step-icon">＋ Add to Home screen</span>, then tap <span class="tuto-step-icon">Install</span>.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tuto-tip">✦ Chrome may also show an <span class="tuto-step-icon">⬇ Install App</span> banner automatically at the bottom.</div>
+      </div>
     </div>
 
     <!-- Desktop -->
@@ -2676,12 +2712,16 @@ function calSelectDay(y,m,d) {
 //  INSTALL TUTORIAL MODAL
 // ════════════════════════════════════════════════════════════════
 function openInstallTuto() {
-  // Auto-detect OS and pre-select the right tab
   const ua = navigator.userAgent;
   let tab = 'android';
   if (/iPad|iPhone|iPod/.test(ua)) tab = 'ios';
   else if (!/Android/.test(ua)) tab = 'desktop';
   switchTutoTab(tab);
+  // Auto-detect Samsung Internet
+  if (tab === 'android') {
+    const isSamsung = /SamsungBrowser/.test(ua);
+    switchAndroidBrowser(isSamsung ? 'samsung' : 'chrome');
+  }
   document.getElementById('tutoOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -2701,6 +2741,12 @@ function switchTutoTab(tab) {
     const el = document.getElementById('tuto'+t.charAt(0).toUpperCase()+t.slice(1));
     if (el) el.classList.toggle('active', t === tab);
   });
+}
+function switchAndroidBrowser(type) {
+  const samsung = document.getElementById('tutoSamsung');
+  const chrome  = document.getElementById('tutoChromeFallback');
+  if (samsung) samsung.style.display = type === 'samsung' ? 'block' : 'none';
+  if (chrome)  chrome.style.display  = type === 'chrome'  ? 'block' : 'none';
 }
 
 // ════════════════════════════════════════════════════════════════
