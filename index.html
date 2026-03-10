@@ -809,6 +809,79 @@ input[type=range]{accent-color:var(--gold);}
   transition:all 0.2s;flex-shrink:0;
 }
 .settings-gear-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
+
+/* ── INSTALL TUTORIAL MODAL ── */
+.tuto-overlay{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(5px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.tuto-overlay.open{opacity:1;pointer-events:all;}
+.tuto-sheet{
+  width:100%;max-width:500px;
+  background:var(--bg2);
+  border-top:1px solid var(--border2);
+  border-radius:20px 20px 0 0;
+  padding:0 0 36px;
+  transform:translateY(100%);
+  transition:transform 0.32s cubic-bezier(.32,1,.23,1);
+  max-height:90vh;overflow-y:auto;
+}
+.tuto-overlay.open .tuto-sheet{transform:translateY(0);}
+.tuto-handle{width:40px;height:4px;border-radius:2px;background:var(--border2);margin:12px auto 0;}
+.tuto-header{
+  padding:14px 20px 12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.tuto-title{font-family:var(--font-en);font-size:14px;font-style:italic;color:var(--text);display:flex;align-items:center;gap:8px;}
+.tuto-close{width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:transparent;color:var(--text3);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.tuto-close:hover{border-color:var(--rose);color:var(--rose);}
+/* OS tabs */
+.tuto-tabs{display:flex;border-bottom:1px solid var(--border);}
+.tuto-tab{
+  flex:1;padding:10px 6px;text-align:center;font-size:10px;letter-spacing:1px;
+  color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;
+}
+.tuto-tab:hover{color:var(--text2);}
+.tuto-tab.active{color:var(--teal);border-bottom-color:var(--teal);}
+.tuto-panel{display:none;padding:18px 20px;}
+.tuto-panel.active{display:block;}
+/* Steps */
+.tuto-steps{display:flex;flex-direction:column;gap:14px;}
+.tuto-step{display:flex;align-items:flex-start;gap:12px;}
+.tuto-step-num{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  background:var(--teal-dim);border:1px solid rgba(63,191,165,0.3);
+  color:var(--teal);font-size:11px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:1px;
+}
+.tuto-step-body{flex:1;}
+.tuto-step-title{font-size:12px;color:var(--text);margin-bottom:3px;}
+.tuto-step-desc{font-size:10px;color:var(--text3);line-height:1.7;}
+.tuto-step-icon{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:5px;padding:2px 8px;
+  font-size:10px;color:var(--text2);margin:3px 0;
+}
+.tuto-tip{
+  margin-top:18px;padding:12px 14px;
+  background:var(--gold-dim);border:1px solid rgba(212,168,67,0.2);
+  border-radius:var(--radius-sm);font-size:10px;color:var(--gold);line-height:1.7;
+}
+.tuto-tip strong{color:var(--gold2);}
+/* install btn in lang-bar */
+.install-btn{
+  padding:4px 9px;border-radius:6px;
+  border:1px solid rgba(63,191,165,0.4);
+  background:var(--teal-dim);color:var(--teal);
+  font-family:var(--font-mono);font-size:10px;
+  cursor:pointer;letter-spacing:0.5px;transition:all 0.2s;
+  display:flex;align-items:center;gap:4px;
+}
+.install-btn:hover{border-color:var(--teal);background:rgba(63,191,165,0.18);}
 </style>
 </head>
 <body>
@@ -849,8 +922,9 @@ input[type=range]{accent-color:var(--gold);}
 
   <!-- LANGUAGE BAR -->
   <div class="lang-bar">
-    <div class="lang-bar-left">
+    <div class="lang-bar-left" style="display:flex;gap:6px;align-items:center;">
       <button class="settings-gear-btn" onclick="openPrayerSettings()" title="Prayer calculation settings">⚙</button>
+      <button class="install-btn" onclick="openInstallTuto()" title="How to install the app">📲 Install</button>
     </div>
     <button class="lang-btn active" onclick="setLang('en')">EN</button>
     <button class="lang-btn" onclick="setLang('fr')">FR</button>
@@ -1140,7 +1214,130 @@ input[type=range]{accent-color:var(--gold);}
 </div><!-- /app -->
 
 <!-- ═══════════════════════════════════════════════════════════
-     PRAYER CALCULATION SETTINGS MODAL
+     INSTALL TUTORIAL MODAL
+════════════════════════════════════════════════════════════ -->
+<div class="tuto-overlay" id="tutoOverlay" onclick="onTutoOverlayClick(event)">
+  <div class="tuto-sheet">
+    <div class="tuto-handle"></div>
+    <div class="tuto-header">
+      <div class="tuto-title">📲 Install the App</div>
+      <button class="tuto-close" onclick="closeInstallTuto()">✕</button>
+    </div>
+
+    <!-- OS TABS -->
+    <div class="tuto-tabs">
+      <div class="tuto-tab active" onclick="switchTutoTab('ios')">🍎 iPhone / iPad</div>
+      <div class="tuto-tab" onclick="switchTutoTab('android')">🤖 Android</div>
+      <div class="tuto-tab" onclick="switchTutoTab('desktop')">🖥 Desktop</div>
+    </div>
+
+    <!-- iOS -->
+    <div class="tuto-panel active" id="tutoIos">
+      <div class="tuto-steps">
+        <div class="tuto-step">
+          <div class="tuto-step-num">1</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Open in Safari</div>
+            <div class="tuto-step-desc">This app must be opened in <strong>Safari</strong>. It won't install from Chrome or Firefox on iOS.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">2</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Tap the Share button</div>
+            <div class="tuto-step-desc">At the bottom of Safari, tap the <span class="tuto-step-icon">⬆ Share</span> button.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">3</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Add to Home Screen</div>
+            <div class="tuto-step-desc">Scroll down in the share menu and tap <span class="tuto-step-icon">＋ Add to Home Screen</span>.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">4</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Confirm</div>
+            <div class="tuto-step-desc">Keep the name <strong>Ihya-Laylek</strong> and tap <span class="tuto-step-icon">Add</span> at the top right.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tuto-tip">✦ The app will appear on your home screen with the Ihya-Laylek icon and opens fullscreen — no browser bar.</div>
+    </div>
+
+    <!-- Android -->
+    <div class="tuto-panel" id="tutoAndroid">
+      <div class="tuto-steps">
+        <div class="tuto-step">
+          <div class="tuto-step-num">1</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Open in Chrome</div>
+            <div class="tuto-step-desc">Open this page in <strong>Google Chrome</strong> on your Android device.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">2</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Banner or menu</div>
+            <div class="tuto-step-desc">Chrome may show an <span class="tuto-step-icon">＋ Install App</span> banner at the bottom — tap it.<br/>If not, tap the <span class="tuto-step-icon">⋮ menu</span> (top right).</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">3</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Add to Home Screen</div>
+            <div class="tuto-step-desc">In the menu select <span class="tuto-step-icon">＋ Add to Home screen</span>, then tap <span class="tuto-step-icon">Install</span>.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">4</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Done!</div>
+            <div class="tuto-step-desc">The app is now installed. Find the <strong>Ihya-Laylek</strong> icon on your home screen or app drawer.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tuto-tip">✦ On Android the app works fully <strong>offline</strong> — prayer times and duas are cached locally.</div>
+    </div>
+
+    <!-- Desktop -->
+    <div class="tuto-panel" id="tutoDesktop">
+      <div class="tuto-steps">
+        <div class="tuto-step">
+          <div class="tuto-step-num">1</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Open in Chrome or Edge</div>
+            <div class="tuto-step-desc">Use <strong>Google Chrome</strong> or <strong>Microsoft Edge</strong> on Windows, Mac or Linux.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">2</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Install icon in address bar</div>
+            <div class="tuto-step-desc">Look for the <span class="tuto-step-icon">⊕ Install</span> icon at the right of the address bar and click it.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">3</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Confirm installation</div>
+            <div class="tuto-step-desc">Click <span class="tuto-step-icon">Install</span> in the dialog. The app opens in its own window.</div>
+          </div>
+        </div>
+        <div class="tuto-step">
+          <div class="tuto-step-num">4</div>
+          <div class="tuto-step-body">
+            <div class="tuto-step-title">Find the app</div>
+            <div class="tuto-step-desc">A shortcut is added to your desktop or Start menu. Search for <strong>Ihya-Laylek</strong>.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tuto-tip">✦ On Edge: <span class="tuto-step-icon">⋯ menu</span> → <strong>Apps</strong> → <strong>Install this site as an app</strong>.</div>
+    </div>
+
+  </div>
+</div>
 ════════════════════════════════════════════════════════════ -->
 <div class="settings-overlay" id="settingsOverlay" onclick="onSettingsOverlayClick(event)">
   <div class="settings-sheet" id="settingsSheet">
@@ -1163,7 +1360,7 @@ input[type=range]{accent-color:var(--gold);}
             <option value="0">Shafi / Standard (15°/15°)</option>
             <option value="1">University of Islamic Sciences, Karachi</option>
             <option value="2">ISNA — North America (15°/15°)</option>
-            <option value="3">Muslim World League (18°/17°)</option>
+            <option value="3" selected>Muslim World League (18°/17°)</option>
             <option value="4">Umm Al-Qura, Makkah</option>
             <option value="5">Egyptian General Authority of Survey</option>
             <option value="7">Institute of Geophysics, Tehran</option>
@@ -1177,7 +1374,7 @@ input[type=range]{accent-color:var(--gold);}
             <option value="15">Moonsighting Committee Worldwide (Shafii)</option>
             <option value="16">Dubai (unofficial)</option>
             <option value="17">Jabatan Kemajuan Islam Malaysia (JAKIM)</option>
-            <option value="18" selected>Egypt — Egyptian General Authority (18°/17.5°)</option>
+            <option value="18">Egypt — Egyptian General Authority (18°/17.5°)</option>
             <option value="19">Kementerian Agama Republik Indonesia</option>
             <option value="20">Morocco — Ministère des Habous et des Affaires Islamiques</option>
             <option value="21">Comunidade Islâmica de Lisboa</option>
@@ -1642,7 +1839,7 @@ let S = {
   activeTimers:{},
   addColor: COLORS[0],
   prayerSettings:{
-    method: 18,
+    method: 3,
     school: 0,
     midnight: 0,
     latAdj: 'null',
@@ -2476,6 +2673,37 @@ function calSelectDay(y,m,d) {
 }
 
 // ════════════════════════════════════════════════════════════════
+//  INSTALL TUTORIAL MODAL
+// ════════════════════════════════════════════════════════════════
+function openInstallTuto() {
+  // Auto-detect OS and pre-select the right tab
+  const ua = navigator.userAgent;
+  let tab = 'android';
+  if (/iPad|iPhone|iPod/.test(ua)) tab = 'ios';
+  else if (!/Android/.test(ua)) tab = 'desktop';
+  switchTutoTab(tab);
+  document.getElementById('tutoOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeInstallTuto() {
+  document.getElementById('tutoOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function onTutoOverlayClick(e) {
+  if (e.target === document.getElementById('tutoOverlay')) closeInstallTuto();
+}
+function switchTutoTab(tab) {
+  document.querySelectorAll('.tuto-tab').forEach((el,i) => {
+    const tabs = ['ios','android','desktop'];
+    el.classList.toggle('active', tabs[i] === tab);
+  });
+  ['ios','android','desktop'].forEach(t => {
+    const el = document.getElementById('tuto'+t.charAt(0).toUpperCase()+t.slice(1));
+    if (el) el.classList.toggle('active', t === tab);
+  });
+}
+
+// ════════════════════════════════════════════════════════════════
 //  PRAYER SETTINGS MODAL
 // ════════════════════════════════════════════════════════════════
 function openPrayerSettings() {
@@ -2531,7 +2759,7 @@ function applyPrayerSettings() {
 
 function resetPrayerSettings() {
   S.prayerSettings = {
-    method: 18, school: 0, midnight: 0, latAdj: 'null', tz: '',
+    method: 3, school: 0, midnight: 0, latAdj: 'null', tz: '',
     tune: { Fajr:0, Maghrib:0, Isha:0 }
   };
   // Refresh form
