@@ -108,9 +108,10 @@ body{
 
 /* ── LANG BAR ── */
 .lang-bar{
-  display:flex;justify-content:flex-end;gap:6px;
+  display:flex;justify-content:flex-end;align-items:center;gap:6px;
   margin-bottom:16px;
 }
+.lang-bar-left{margin-right:auto;}
 .lang-btn{
   padding:4px 10px;
   border-radius:6px;
@@ -690,6 +691,122 @@ input[type=range]{accent-color:var(--gold);}
 .cal-legend-item{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--text3);}
 .cal-legend-dot{width:8px;height:8px;border-radius:2px;}
 .cal-day-event{font-size:7px;color:var(--teal);text-align:center;line-height:1.2;max-width:100%;word-break:break-word;}
+
+/* ── PRAYER SETTINGS MODAL ── */
+.settings-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.settings-overlay.open{opacity:1;pointer-events:all;}
+.settings-sheet{
+  width:100%;max-width:500px;
+  background:var(--bg2);
+  border-top:1px solid var(--border2);
+  border-radius:20px 20px 0 0;
+  padding:0 0 32px;
+  transform:translateY(100%);
+  transition:transform 0.32s cubic-bezier(.32,1,.23,1);
+  max-height:92vh;overflow-y:auto;
+}
+.settings-overlay.open .settings-sheet{transform:translateY(0);}
+.settings-handle{
+  width:40px;height:4px;border-radius:2px;
+  background:var(--border2);margin:12px auto 0;
+}
+.settings-header{
+  padding:14px 20px 12px;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.settings-title{
+  font-family:var(--font-en);font-size:14px;font-style:italic;
+  color:var(--text);display:flex;align-items:center;gap:8px;
+}
+.settings-title-icon{font-size:16px;}
+.settings-close{
+  width:28px;height:28px;border-radius:7px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--text3);font-size:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;
+}
+.settings-close:hover{border-color:var(--rose);color:var(--rose);}
+.settings-body{padding:16px 20px;}
+.settings-group{margin-bottom:20px;}
+.settings-group-title{
+  font-size:9px;letter-spacing:3px;color:var(--text3);
+  text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.settings-group-title::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg,var(--border),transparent);
+}
+.settings-row{margin-bottom:12px;}
+.settings-label{
+  font-size:10px;color:var(--text2);letter-spacing:0.5px;
+  margin-bottom:5px;display:flex;align-items:center;gap:6px;
+}
+.settings-label-hint{font-size:9px;color:var(--text3);font-style:italic;}
+.settings-select,.settings-input{
+  width:100%;background:var(--bg3);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:9px 12px;color:var(--text);
+  font-family:var(--font-mono);font-size:11px;
+  outline:none;appearance:none;cursor:pointer;
+  transition:border-color 0.2s;
+}
+.settings-select:focus,.settings-input:focus{border-color:var(--gold);}
+.settings-select option{background:var(--bg3);color:var(--text);}
+.settings-tune-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.settings-tune-item label{
+  font-size:9px;color:var(--text3);letter-spacing:1px;
+  display:block;margin-bottom:3px;text-transform:uppercase;
+}
+.settings-tune-input{
+  width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:7px 8px;
+  color:var(--teal);font-family:var(--font-mono);font-size:12px;
+  text-align:center;outline:none;transition:border-color 0.2s;
+}
+.settings-tune-input:focus{border-color:var(--teal);}
+.settings-footer{
+  padding:0 20px;display:flex;gap:10px;
+}
+.btn-apply{
+  flex:1;padding:11px;border-radius:var(--radius-sm);
+  border:1px solid var(--gold);background:var(--gold-dim);
+  color:var(--gold);font-family:var(--font-mono);font-size:11px;
+  letter-spacing:1px;cursor:pointer;text-transform:uppercase;
+  transition:all 0.2s;
+}
+.btn-apply:hover{background:var(--gold-glow);}
+.btn-reset-settings{
+  padding:11px 16px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:transparent;
+  color:var(--text3);font-family:var(--font-mono);font-size:11px;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-reset-settings:hover{border-color:var(--text3);color:var(--text);}
+.method-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 8px;border-radius:4px;font-size:9px;
+  background:var(--gold-dim);color:var(--gold);
+  border:1px solid rgba(212,168,67,0.2);
+  margin-left:auto;
+}
+.settings-gear-btn{
+  width:26px;height:26px;border-radius:7px;
+  border:1px solid var(--border);background:transparent;
+  color:var(--text3);font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0;
+}
+.settings-gear-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);}
 </style>
 </head>
 <body>
@@ -730,6 +847,9 @@ input[type=range]{accent-color:var(--gold);}
 
   <!-- LANGUAGE BAR -->
   <div class="lang-bar">
+    <div class="lang-bar-left">
+      <button class="settings-gear-btn" onclick="openPrayerSettings()" title="Prayer calculation settings">⚙</button>
+    </div>
     <button class="lang-btn active" onclick="setLang('en')">EN</button>
     <button class="lang-btn" onclick="setLang('fr')">FR</button>
     <button class="lang-btn" onclick="setLang('es')">ES</button>
@@ -1016,6 +1136,131 @@ input[type=range]{accent-color:var(--gold);}
   </div><!-- /mainDash -->
 
 </div><!-- /app -->
+
+<!-- ═══════════════════════════════════════════════════════════
+     PRAYER CALCULATION SETTINGS MODAL
+════════════════════════════════════════════════════════════ -->
+<div class="settings-overlay" id="settingsOverlay" onclick="onSettingsOverlayClick(event)">
+  <div class="settings-sheet" id="settingsSheet">
+    <div class="settings-handle"></div>
+    <div class="settings-header">
+      <div class="settings-title">
+        <span class="settings-title-icon">🕌</span>
+        <span>Prayer Calculation Settings</span>
+      </div>
+      <button class="settings-close" onclick="closePrayerSettings()">✕</button>
+    </div>
+    <div class="settings-body">
+
+      <!-- Calculation Method -->
+      <div class="settings-group">
+        <div class="settings-group-title">Calculation Method</div>
+        <div class="settings-row">
+          <div class="settings-label">Method <span class="settings-label-hint">— defines Fajr &amp; Isha angles</span></div>
+          <select class="settings-select" id="settingMethod">
+            <option value="0">Shafi / Standard (15°/15°)</option>
+            <option value="1">University of Islamic Sciences, Karachi</option>
+            <option value="2">ISNA — North America (15°/15°)</option>
+            <option value="3">Muslim World League (18°/17°)</option>
+            <option value="4">Umm Al-Qura, Makkah</option>
+            <option value="5">Egyptian General Authority of Survey</option>
+            <option value="7">Institute of Geophysics, Tehran</option>
+            <option value="8">Gulf Region</option>
+            <option value="9">Kuwait</option>
+            <option value="10">Qatar</option>
+            <option value="11">Majlis Ugama Islam Singapura (MUIS)</option>
+            <option value="12">Union Organization Islamic de France (UOIF) 12°</option>
+            <option value="13">Diyanet İşleri Başkanlığı, Turkey</option>
+            <option value="14">Spiritual Administration of Muslims of Russia</option>
+            <option value="15">Moonsighting Committee Worldwide (Shafii)</option>
+            <option value="16">Dubai (unofficial)</option>
+            <option value="17">Jabatan Kemajuan Islam Malaysia (JAKIM)</option>
+            <option value="18" selected>Egypt — Egyptian General Authority (18°/17.5°)</option>
+            <option value="19">Kementerian Agama Republik Indonesia</option>
+            <option value="20">Morocco — Ministère des Habous et des Affaires Islamiques</option>
+            <option value="21">Comunidade Islâmica de Lisboa</option>
+            <option value="22">Diyanet İşleri Başkanlığı (experimental)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Juristic School -->
+      <div class="settings-group">
+        <div class="settings-group-title">Juristic School <span style="font-size:8px;color:var(--text3);letter-spacing:1px;">(Asr time)</span></div>
+        <div class="settings-row">
+          <div class="settings-label">Madhab <span class="settings-label-hint">— shadow ratio for Asr</span></div>
+          <select class="settings-select" id="settingSchool">
+            <option value="0" selected>Shafi / Maliki / Hanbali — shadow ratio 1</option>
+            <option value="1">Hanafi — shadow ratio 2</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Midnight Mode -->
+      <div class="settings-group">
+        <div class="settings-group-title">Midnight Calculation</div>
+        <div class="settings-row">
+          <div class="settings-label">Midnight mode</div>
+          <select class="settings-select" id="settingMidnight">
+            <option value="0" selected>Standard — mid of sunset to sunrise</option>
+            <option value="1">Jafari — mid of sunset to Fajr</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- High Latitude Rule -->
+      <div class="settings-group">
+        <div class="settings-group-title">High Latitude Adjustment</div>
+        <div class="settings-row">
+          <div class="settings-label">Latitude rule <span class="settings-label-hint">— for northern / southern regions</span></div>
+          <select class="settings-select" id="settingLatAdj">
+            <option value="null" selected>None (default)</option>
+            <option value="MiddleOfTheNight">Middle of the Night</option>
+            <option value="SeventhOfTheNight">Seventh of the Night</option>
+            <option value="AngleBased">Angle Based</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Time Zone -->
+      <div class="settings-group">
+        <div class="settings-group-title">Time Zone Override <span style="font-size:8px;color:var(--text3);letter-spacing:1px;">(optional)</span></div>
+        <div class="settings-row">
+          <div class="settings-label">IANA timezone <span class="settings-label-hint">— leave blank for auto-detect</span></div>
+          <input type="text" class="settings-input" id="settingTz"
+            placeholder="e.g. Africa/Cairo, Europe/Paris, Asia/Riyadh…"/>
+        </div>
+      </div>
+
+      <!-- Prayer Time Tune (offsets) -->
+      <div class="settings-group">
+        <div class="settings-group-title">Manual Adjustments <span style="font-size:8px;color:var(--text3);letter-spacing:1px;">(minutes offset)</span></div>
+        <div class="settings-tune-grid">
+          <div class="settings-tune-item">
+            <label>Fajr</label>
+            <input type="number" class="settings-tune-input" id="tuneFajr" value="0" min="-60" max="60"/>
+          </div>
+          <div class="settings-tune-item">
+            <label>Maghrib</label>
+            <input type="number" class="settings-tune-input" id="tuneMaghrib" value="0" min="-60" max="60"/>
+          </div>
+          <div class="settings-tune-item">
+            <label>Isha</label>
+            <input type="number" class="settings-tune-input" id="tuneIsha" value="0" min="-60" max="60"/>
+          </div>
+        </div>
+        <div style="font-size:9px;color:var(--text3);margin-top:8px;line-height:1.7;">
+          Positive = later · Negative = earlier. Applied after API response.
+        </div>
+      </div>
+
+    </div><!-- /settings-body -->
+    <div class="settings-footer">
+      <button class="btn-reset-settings" onclick="resetPrayerSettings()">↺ Reset</button>
+      <button class="btn-apply" onclick="applyPrayerSettings()">✓ Apply &amp; Reload</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // ════════════════════════════════════════════════════════════════
@@ -1394,6 +1639,14 @@ let S = {
   editingTask:null,
   activeTimers:{},
   addColor: COLORS[0],
+  prayerSettings:{
+    method: 18,
+    school: 0,
+    midnight: 0,
+    latAdj: 'null',
+    tz: '',
+    tune: { Fajr:0, Maghrib:0, Isha:0 }
+  }
 };
 
 function loadState() {
@@ -1406,6 +1659,7 @@ function loadState() {
     if (p.oddNights) S.oddNights = p.oddNights;
     if (p.duas) S.duas = p.duas;
     if (p.currentOddNight) S.currentOddNight = p.currentOddNight;
+    if (p.prayerSettings) S.prayerSettings = Object.assign({}, S.prayerSettings, p.prayerSettings);
   } catch(e){}
 }
 function saveState() {
@@ -1413,7 +1667,8 @@ function saveState() {
     localStorage.setItem('ramadan_v2', JSON.stringify({
       tasks:S.tasks, khatmah:S.khatmah,
       oddNights:S.oddNights, duas:S.duas,
-      currentOddNight:S.currentOddNight
+      currentOddNight:S.currentOddNight,
+      prayerSettings:S.prayerSettings
     }));
   } catch(e){}
 }
@@ -1481,7 +1736,25 @@ async function fetchPrayer() {
   const mm = String(now.getMonth()+1).padStart(2,'0');
   const yyyy = now.getFullYear();
   try {
-    const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${S.lat}&longitude=${S.lon}&method=18&school=0`;
+    const ps = S.prayerSettings;
+
+    // Build query params from settings
+    const params = new URLSearchParams({
+      latitude:  S.lat,
+      longitude: S.lon,
+      method:    ps.method,
+      school:    ps.school,
+      midnightMode: ps.midnight,
+    });
+    if (ps.latAdj && ps.latAdj !== 'null') params.set('latitudeAdjustmentMethod', ps.latAdj);
+    if (ps.tz && ps.tz.trim())             params.set('timezonestring', ps.tz.trim());
+
+    // Tune string: 7 fields (Imsak,Fajr,sunrise,Dhuhr,Asr,Maghrib,Isha)
+    // Only tune the three we expose; rest = 0
+    const tuneStr = `0,${ps.tune.Fajr||0},0,0,0,${ps.tune.Maghrib||0},${ps.tune.Isha||0}`;
+    params.set('tune', tuneStr);
+
+    const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?${params.toString()}`;
     const r = await fetch(url);
     const d = await r.json();
     if (d.code !== 200) throw new Error();
@@ -2198,6 +2471,76 @@ function calNext() { calViewDate = new Date(calViewDate.getFullYear(), calViewDa
 function calSelectDay(y,m,d) {
   calViewDate = new Date(y, m, d);
   renderCalendar();
+}
+
+// ════════════════════════════════════════════════════════════════
+//  PRAYER SETTINGS MODAL
+// ════════════════════════════════════════════════════════════════
+function openPrayerSettings() {
+  const ps = S.prayerSettings;
+  // Sync form with current state
+  document.getElementById('settingMethod').value  = ps.method;
+  document.getElementById('settingSchool').value  = ps.school;
+  document.getElementById('settingMidnight').value= ps.midnight;
+  document.getElementById('settingLatAdj').value  = ps.latAdj || 'null';
+  document.getElementById('settingTz').value      = ps.tz || '';
+  document.getElementById('tuneFajr').value       = ps.tune.Fajr    || 0;
+  document.getElementById('tuneMaghrib').value    = ps.tune.Maghrib  || 0;
+  document.getElementById('tuneIsha').value       = ps.tune.Isha     || 0;
+
+  document.getElementById('settingsOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePrayerSettings() {
+  document.getElementById('settingsOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function onSettingsOverlayClick(e) {
+  // Close on backdrop click, not on sheet click
+  if (e.target === document.getElementById('settingsOverlay')) closePrayerSettings();
+}
+
+function applyPrayerSettings() {
+  S.prayerSettings = {
+    method:   parseInt(document.getElementById('settingMethod').value),
+    school:   parseInt(document.getElementById('settingSchool').value),
+    midnight: parseInt(document.getElementById('settingMidnight').value),
+    latAdj:   document.getElementById('settingLatAdj').value,
+    tz:       document.getElementById('settingTz').value.trim(),
+    tune: {
+      Fajr:    parseInt(document.getElementById('tuneFajr').value)    || 0,
+      Maghrib: parseInt(document.getElementById('tuneMaghrib').value) || 0,
+      Isha:    parseInt(document.getElementById('tuneIsha').value)    || 0,
+    }
+  };
+  saveState();
+  closePrayerSettings();
+  // Re-fetch with new params if we already have a location
+  if (S.lat) {
+    S.times = { maghrib:null, isha:null, fajr:null };
+    document.getElementById('mainDash').style.display = 'none';
+    document.getElementById('locationSection').style.display = 'block';
+    setLocStatus(`📍 ${S.city || (S.lat.toFixed(3)+', '+S.lon.toFixed(3))}`);
+    fetchPrayer();
+  }
+}
+
+function resetPrayerSettings() {
+  S.prayerSettings = {
+    method: 18, school: 0, midnight: 0, latAdj: 'null', tz: '',
+    tune: { Fajr:0, Maghrib:0, Isha:0 }
+  };
+  // Refresh form
+  document.getElementById('settingMethod').value   = 18;
+  document.getElementById('settingSchool').value   = 0;
+  document.getElementById('settingMidnight').value = 0;
+  document.getElementById('settingLatAdj').value   = 'null';
+  document.getElementById('settingTz').value       = '';
+  document.getElementById('tuneFajr').value        = 0;
+  document.getElementById('tuneMaghrib').value     = 0;
+  document.getElementById('tuneIsha').value        = 0;
 }
 
 // ════════════════════════════════════════════════════════════════
